@@ -166,7 +166,7 @@ tr:hover td{background:#eef4ff;transition:background .15s}
 .btn-w{display:inline-block;background:#fff;color:var(--blue);text-decoration:none;padding:.85rem 2.2rem;border-radius:8px;font-weight:700;font-size:1rem;transition:transform .2s,box-shadow .2s}
 .btn-w:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
 
-/* RESPONSIVE */
+/* RESPONSIVE — tablet */
 @media(max-width:900px){
   .hero-inner{flex-direction:column;text-align:center}
   .color-visual{width:100%;max-width:360px}
@@ -177,25 +177,53 @@ tr:hover td{background:#eef4ff;transition:background .15s}
   .mech-grid{grid-template-columns:1fr}
   .sustain-cards{grid-template-columns:1fr}
 }
+
+/* RESPONSIVE — mobile: switch to normal document flow */
 @media(max-width:700px){
+  /* Allow the page to scroll */
+  html,body{height:auto;overflow:auto}
+
+  /* Hamburger replaces tab bar */
   .tab-bar{display:none}
   .hamburger{display:flex}
-}
-@media(max-width:600px){
+
+  /* Nav: sticky instead of fixed so it scrolls with the page anchor */
+  nav{position:sticky;top:0;height:var(--nav-h)}
+
+  /* Tab panels: normal flow, hidden by default */
+  .tab-panel{position:static;display:none;overflow:visible;height:auto}
+  .tab-panel.active{display:block;min-height:calc(100vh - var(--nav-h))}
+
+  /* Footer: static, appears naturally below content */
+  footer{position:static;height:auto;padding:1.4rem 5%}
+
+  /* Home */
+  .home-wrap{height:auto}
+  .hero{overflow:visible;padding:2rem 5% 1.5rem}
+
+  /* Single-section tabs */
+  .full-sec{height:auto;overflow:visible;padding:2rem 5%}
+  .sec-inner{height:auto;justify-content:flex-start}
+
+  /* Technology sub-panels */
+  .sub-panel{height:auto;overflow:visible}
+  .sub-panel.active{display:block}
+  .sub-sec{padding:1.5rem 5%;justify-content:flex-start}
+
+  /* Contact */
+  .cta-sec{height:auto;min-height:60vh}
+
+  /* Grids */
   .steps{grid-template-columns:repeat(2,1fr)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  /* Home tab: allow scrolling on mobile */
-  #tab-home{overflow-y:auto}
-  .home-wrap{height:auto;min-height:100%}
-  .hero{padding:2rem 5% 1.5rem}
-  /* Footer: stronger visual separation on mobile */
-  footer{border-top:5px solid var(--dark);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+  .mech-grid{grid-template-columns:1fr}
+  .sustain-cards{grid-template-columns:1fr}
 }
 </style></head><body>
 
 <nav>
   <a href="#" class="logo" onclick="showTab('home');return false;">
-    <div class="logo-icon"><img src="logo.png" alt="NephroPatch logo"/></div>
+    <div class="logo-icon"><img src="images/logo.png" alt="NephroPatch logo"/></div>
     <span class="logo-text">Nephro<span>Patch</span></span>
   </a>
   <ul class="tab-bar">
@@ -311,7 +339,7 @@ tr:hover td{background:#eef4ff;transition:background .15s}
           <div class="tf"><div class="tf-icon">&#128392;</div><div><h4>Microneedle Layer</h4><p>Microscopic needles penetrate the epidermis painlessly to access the biomarker-rich interstitial fluid beneath.</p></div></div>
           <div class="tf"><div class="tf-icon">&#129507;</div><div><h4>Adhesive Layer</h4><p>The innermost layer. Attaches the patch securely to the skin to maintain proper positioning during the test.</p></div></div>
         </div>
-        <div class="layers-box"><img src="layers-diagram.png" alt="NephroPatch layer diagram"/></div>
+        <div class="layers-box"><img src="images/layers-diagram.png" alt="NephroPatch layer diagram"/></div>
       </div>
     </div>
   </div>
@@ -392,7 +420,7 @@ tr:hover td{background:#eef4ff;transition:background .15s}
 <!-- SHARED FOOTER -->
 <footer>
   <a href="#" class="logo" onclick="showTab('home');return false;">
-    <div class="logo-icon"><img src="logo.png" alt="NephroPatch logo"/></div>
+    <div class="logo-icon"><img src="images/logo.png" alt="NephroPatch logo"/></div>
     <span class="logo-text">Nephro<span>Patch</span></span>
   </a>
   <p>A Cell-Free Microneedle Patch for Colorimetric Screening of Early Chronic Kidney Disease Risk</p>
