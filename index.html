@@ -184,6 +184,12 @@ tr:hover td{background:#eef4ff;transition:background .15s}
 @media(max-width:600px){
   .steps{grid-template-columns:repeat(2,1fr)}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
+  /* Home tab: allow scrolling on mobile */
+  #tab-home{overflow-y:auto}
+  .home-wrap{height:auto;min-height:100%}
+  .hero{padding:2rem 5% 1.5rem}
+  /* Footer: stronger visual separation on mobile */
+  footer{border-top:5px solid var(--dark);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
 }
 </style></head><body>
 
