@@ -99,7 +99,7 @@ footer p{font-size:.78rem}
 .pc p{color:#94a3b8;font-size:.9rem;line-height:1.55}
 
 /* CUSTOMERS */
-.customers-wrap{width:100%}
+.customers-wrap{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.93rem;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
 th{background:var(--blue);color:#fff;padding:.85rem 1.2rem;text-align:left;font-weight:600;font-size:.83rem;text-transform:uppercase;letter-spacing:.6px}
 td{padding:.8rem 1.2rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
@@ -192,7 +192,7 @@ tr:hover td{background:#eef4ff;transition:background .15s}
 
   /* Tab panels: normal flow, hidden by default */
   .tab-panel{position:static;display:none;overflow:visible;height:auto}
-  .tab-panel.active{display:block;min-height:calc(100vh - var(--nav-h))}
+  .tab-panel.active{display:block}
 
   /* Footer: static, appears naturally below content */
   footer{position:static;height:auto;padding:1.4rem 5%}
@@ -211,7 +211,8 @@ tr:hover td{background:#eef4ff;transition:background .15s}
   .sub-sec{padding:1.5rem 5%;justify-content:flex-start}
 
   /* Contact */
-  .cta-sec{height:auto;min-height:60vh}
+  .cta-sec{height:auto;min-height:0;padding:3rem 5%}
+  #tab-contact{min-height:0}
 
   /* Grids */
   .steps{grid-template-columns:repeat(2,1fr)}
