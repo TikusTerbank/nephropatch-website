@@ -4,218 +4,417 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#1a3a6b;--blue2:#1e4fa0;--teal:#0ea5b5;--teal-lt:#e0f7fa;--dark:#0f1f3d;--text:#1e293b;--muted:#64748b;--bg:#f1f5f9;--white:#fff;--border:#e2e8f0}
-html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.95rem 5%;background:rgba(255,255,255,.65);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.4);box-shadow:0 2px 16px rgba(14,165,181,.08)}
-.logo{font-size:1.3rem;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:.5rem;text-decoration:none;letter-spacing:0}
+:root{--blue:#1a3a6b;--blue2:#1e4fa0;--teal:#0ea5b5;--teal-lt:#e0f7fa;--dark:#0f1f3d;--text:#1e293b;--muted:#64748b;--bg:#f1f5f9;--white:#fff;--border:#e2e8f0;--nav-h:72px;--subtab-h:44px;--footer-h:76px}
+html,body{height:100%;overflow:hidden}
+body{font-family:Inter,sans-serif;color:var(--text);background:var(--white);line-height:1.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(14,165,181,.08)}
+.logo{font-size:1.5rem;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:.6rem;text-decoration:none}
 .logo-text{display:flex;align-items:baseline}
-.logo-icon{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#e8f0fb}
-.logo-icon img{width:100%;height:100%;object-fit:cover;object-position:center center}
-.logo span{color:var(--teal)}.nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;color:var(--text);font-size:.87rem;font-weight:500;transition:color .2s;position:relative}.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--teal);border-radius:2px;transition:width .25s}.nav-links a:hover{color:var(--teal)}.nav-links a:hover::after{width:100%}
-.nav-cta{background:var(--blue)!important;color:#fff!important;padding:.42rem 1rem;border-radius:6px}.nav-cta:hover{background:var(--blue2)!important;box-shadow:0 4px 14px rgba(26,58,107,.35)!important}.nav-cta::after{display:none!important}
-.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 5% 5rem;background:linear-gradient(150deg,#eef4ff 0%,#e6f7f9 60%,#f8fafc 100%);position:relative;overflow:hidden}
-.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:3rem;max-width:1200px;width:100%;position:relative;z-index:1;margin:0 auto}.hero-content{max-width:570px}
-.badge{display:inline-block;background:var(--teal-lt);color:var(--teal);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;padding:.3rem .85rem;border-radius:20px;margin-bottom:1.4rem}
-.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:700;line-height:1.15;color:var(--dark);margin-bottom:1.2rem;letter-spacing:-.5px}
-.hero h1 em{font-style:normal;color:var(--teal)}.hero p{font-size:1.05rem;color:var(--muted);max-width:490px;margin-bottom:2.2rem;line-height:1.75}
-.btns{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-p{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:.8rem 1.9rem;border-radius:7px;font-weight:600;font-size:.93rem;transition:background .2s,transform .15s}.btn-p:hover{background:var(--blue2);transform:translateY(-1px)}
-.btn-s{display:inline-block;background:transparent;color:var(--blue);text-decoration:none;padding:.8rem 1.9rem;border-radius:7px;font-weight:600;font-size:.93rem;border:2px solid var(--blue);transition:all .2s}.btn-s:hover{background:var(--blue);color:#fff}
-.color-visual{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:1.2rem;background:linear-gradient(135deg,#e8f5f7 0%,#e0f0f7 100%);border-radius:24px;padding:2.5rem 2rem;box-shadow:0 20px 55px rgba(14,165,181,.18)}
-.color-visual-title{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:.4rem;text-align:center}
-.color-dots{display:flex;flex-direction:column;gap:1rem;width:100%}
-.color-dot-row{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.7);border-radius:12px;padding:.85rem 1.2rem}
-.color-dot-circle{width:42px;height:42px;border-radius:50%;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.logo-icon{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#e8f0fb}
+.logo-icon img{width:100%;height:100%;object-fit:cover}
+.logo span{color:var(--teal)}
+
+/* MAIN TAB BAR */
+.tab-bar{display:flex;gap:.3rem;list-style:none;align-items:center}
+.tab-bar button{background:none;border:none;cursor:pointer;font-family:Inter,sans-serif;font-size:.95rem;font-weight:500;color:var(--text);padding:.45rem 1rem;border-radius:6px;transition:all .2s;position:relative}
+.tab-bar button::after{content:'';position:absolute;bottom:-4px;left:.85rem;right:.85rem;height:2px;background:var(--teal);border-radius:2px;opacity:0;transition:opacity .2s}
+.tab-bar button:hover{color:var(--teal)}
+.tab-bar button.active{color:var(--teal)}
+.tab-bar button.active::after{opacity:1}
+.tab-cta{background:var(--blue)!important;color:#fff!important;padding:.38rem .95rem!important}
+.tab-cta:hover{background:var(--blue2)!important}
+.tab-cta::after{display:none!important}
+.tab-cta.active{background:var(--blue2)!important}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.4rem}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem}
+.mobile-menu.open{display:flex}
+.mobile-menu button{background:none;border:none;cursor:pointer;font-family:Inter,sans-serif;font-size:1.3rem;font-weight:600;color:var(--text);padding:.55rem 1.4rem;border-radius:8px;transition:all .2s}
+.mobile-menu button:hover,.mobile-menu button.active{color:var(--teal)}
+.mobile-menu .mob-cta{background:var(--blue);color:#fff!important;margin-top:.4rem}
+
+/* TAB PANELS */
+.tab-panel{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:var(--footer-h);overflow:hidden}
+.tab-panel.active{display:flex;flex-direction:column}
+
+/* FOOTER — always visible at bottom */
+footer{position:fixed;bottom:0;left:0;right:0;height:var(--footer-h);background:var(--dark);color:#94a3b8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.3rem;z-index:90;border-top:5px solid var(--dark);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+footer .logo{color:#fff;font-size:1.05rem}
+footer p{font-size:.78rem}
+
+/* ── HOME TAB ── */
+.home-wrap{display:flex;flex-direction:column;height:100%}
+.hero{flex:1;display:flex;align-items:center;padding:2.5rem 6%;background:linear-gradient(150deg,#eef4ff 0%,#e6f7f9 60%,#f8fafc 100%);overflow:hidden}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:3rem;max-width:1200px;width:100%;margin:0 auto}
+.hero-content{max-width:580px}
+.badge{display:inline-block;background:var(--teal-lt);color:var(--teal);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;padding:.3rem .9rem;border-radius:20px;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:700;line-height:1.15;color:var(--dark);margin-bottom:1rem;letter-spacing:-.4px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:490px;margin-bottom:1.6rem;line-height:1.7}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn-p{background:var(--blue);color:#fff;padding:.75rem 1.8rem;border-radius:7px;font-weight:600;font-size:1rem;border:none;cursor:pointer;font-family:Inter,sans-serif;transition:background .2s,transform .15s}
+.btn-p:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--blue);padding:.75rem 1.8rem;border-radius:7px;font-weight:600;font-size:1rem;border:2px solid var(--blue);cursor:pointer;font-family:Inter,sans-serif;transition:all .2s}
+.btn-s:hover{background:var(--blue);color:#fff}
+.color-visual{flex-shrink:0;display:flex;flex-direction:column;gap:.85rem;background:linear-gradient(135deg,#e8f5f7,#e0f0f7);border-radius:20px;padding:1.8rem 2rem;box-shadow:0 14px 40px rgba(14,165,181,.2)}
+.color-visual-title{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);text-align:center}
+.color-dots{display:flex;flex-direction:column;gap:.7rem;width:100%}
+.color-dot-row{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.7);border-radius:11px;padding:.75rem 1.1rem}
+.color-dot-circle{width:40px;height:40px;border-radius:50%;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .cd-purple{background:#7c3aed}.cd-blue{background:#1a6fba}.cd-yellow{background:#f59e0b}
-.color-dot-info{display:flex;flex-direction:column;gap:.15rem}
-.color-dot-info strong{font-size:.88rem;font-weight:600;color:var(--dark)}
-.color-dot-info span{font-size:.78rem;color:var(--muted)}
-.color-dot-control{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.5);border-radius:12px;padding:.65rem 1.2rem;border:1px dashed var(--border)}
-.cd-white{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--border);flex-shrink:0}
-.color-dot-control span{font-size:.78rem;color:var(--muted)}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.patch-inner{width:185px;height:185px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
-.pi{font-size:3.2rem}.pl{color:#fff;font-weight:700;font-size:1rem;text-align:center}
-.stats{background:var(--white);padding:2.5rem 5%;border-bottom:1px solid var(--border)}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem;max-width:980px;margin:0 auto;text-align:center}
-.stat h3{font-size:2rem;font-weight:700;color:var(--blue);letter-spacing:-1px}.stat p{color:var(--muted);font-size:.88rem;margin-top:.2rem}
-section{padding:5rem 5%}
-.sec-inner{max-width:1100px;margin-left:auto;margin-right:auto}
-.sec-label{display:inline-block;color:var(--teal);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.7rem}
-.sec-title{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;color:var(--dark);letter-spacing:-.4px;max-width:620px;line-height:1.2}
-.sec-sub{color:var(--muted);font-size:1rem;max-width:580px;margin-top:.9rem;line-height:1.75}
-.dark-sec{background:var(--dark)}.dark-sec .sec-label{color:#60cad4}.dark-sec .sec-title{color:#fff}.dark-sec .sec-sub{color:#94a3b8}
-.problem-cards{display:flex;flex-direction:column;gap:1.1rem;margin-top:2.5rem;max-width:720px}
-.pc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.4rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
-.pc-icon{font-size:1.7rem;flex-shrink:0}.pc h4{color:#fff;font-weight:600;margin-bottom:.35rem}.pc p{color:#94a3b8;font-size:.88rem}
-.gray-sec{background:var(--bg)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.3rem;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto}
-.step{background:var(--white);border-radius:14px;padding:1.6rem 1.3rem;border:1px solid var(--border);border-top:4px solid var(--teal);transition:transform .2s,box-shadow .2s}.step:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
-.step:nth-child(1){border-top-color:#0ea5b5}.step:nth-child(2){border-top-color:#1a3a6b}.step:nth-child(3){border-top-color:#10b981}.step:nth-child(4){border-top-color:#7c3aed}.step:nth-child(5){border-top-color:#f59e0b}
-.step-num{width:auto;height:auto;border-radius:0;background:transparent;font-weight:800;font-size:2.2rem;display:block;margin-bottom:.6rem;line-height:1}
-.step:nth-child(1) .step-num{color:#0ea5b5}.step:nth-child(2) .step-num{color:#1a3a6b}.step:nth-child(3) .step-num{color:#10b981}.step:nth-child(4) .step-num{color:#7c3aed}.step:nth-child(5) .step-num{color:#f59e0b}
-.step h3{font-size:.95rem;font-weight:600;color:var(--dark);margin-bottom:.4rem}.step p{color:var(--muted);font-size:.84rem;line-height:1.6}
-.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto}
-.tech-features{display:flex;flex-direction:column;gap:1.4rem}
-.tf{display:flex;gap:1rem;align-items:flex-start}
-.tf-icon{width:40px;height:40px;border-radius:9px;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-.tf h4{font-weight:600;color:var(--dark);margin-bottom:.25rem;font-size:.95rem}.tf p{color:var(--muted);font-size:.87rem}
-.layers-box{background:linear-gradient(135deg,#f0f7ff,#e8f5f7);border-radius:18px;padding:2rem;border:1px solid var(--border)}
-.slide-img{width:100%;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);margin-top:1.5rem;display:block}
-.img-caption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:.6rem}
-.mech-img{width:100%;border-radius:12px;margin-top:1.2rem;display:block;box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.layers-title{font-weight:700;color:var(--dark);margin-bottom:1.1rem;font-size:.95rem}
-.lr{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;border-radius:8px;margin-bottom:.4rem;font-size:.86rem;font-weight:500;color:var(--text);background:rgba(255,255,255,.7)}
-.lr-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
-.d-blue{background:var(--blue)}.d-teal{background:var(--teal)}.d-green{background:#10b981}.d-amber{background:#f59e0b}.d-gray{background:#94a3b8}
-.biomarkers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto}
-.bm{background:var(--white);border-radius:14px;padding:1.75rem 1.5rem;border:1px solid var(--border);text-align:center;transition:transform .2s,box-shadow .2s}.bm:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
-.bm-icon{font-size:2.4rem;margin-bottom:.7rem}.bm h4{font-size:.95rem;font-weight:600;color:var(--dark);margin-bottom:.4rem}.bm p{color:var(--muted);font-size:.82rem;line-height:1.6}
-.bm-tag{display:inline-block;margin-top:.7rem;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:.2rem .6rem;border-radius:10px}
-.tag-teal{background:var(--teal-lt);color:var(--teal)}.tag-blue{background:#e8f0fb;color:var(--blue)}.tag-purple{background:#f3e8ff;color:#7c3aed}.tag-amber{background:#fef3c7;color:#d97706}
-.mech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto}
-.mech-card{background:var(--white);border-radius:14px;padding:1.75rem 1.5rem;border:1px solid var(--border)}
-.mech-badge{display:inline-block;padding:.25rem .7rem;border-radius:6px;font-size:.75rem;font-weight:600;margin-bottom:.85rem}
-.mb-blue{background:#e8f0fb;color:var(--blue)}.mb-purple{background:#f3e8ff;color:#7c3aed}.mb-amber{background:#fef3c7;color:#d97706}
-.mech-card h3{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:.6rem}.mech-card p{color:var(--muted);font-size:.88rem;line-height:1.65}
-.mech-color{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
-.novelty-list{display:flex;flex-direction:column;gap:1.2rem;margin-top:2.5rem;max-width:800px}
-.nl{display:flex;gap:1rem;align-items:flex-start;padding:1.4rem 1.5rem;background:var(--bg);border-radius:12px;border-left:4px solid var(--teal)}
-.nl-num{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
-.nl p{color:var(--text);font-size:.9rem;line-height:1.65}
-.customers-wrap{margin-top:2.5rem;max-width:900px}
-table{width:100%;border-collapse:collapse;font-size:.88rem;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-th{background:var(--blue);color:#fff;padding:1rem 1.2rem;text-align:left;font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.6px}
-td{padding:.85rem 1.2rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}tr:last-child td{border-bottom:none}
+.color-dot-info strong{font-size:.95rem;font-weight:600;color:var(--dark);display:block}
+.color-dot-info span{font-size:.82rem;color:var(--muted)}
+.color-dot-control{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.5);border-radius:11px;padding:.6rem 1.1rem;border:1px dashed var(--border)}
+.cd-white{width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--border);flex-shrink:0}
+.color-dot-control span{font-size:.82rem;color:var(--muted)}
+.stats{background:var(--white);padding:1.2rem 6%;border-top:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:980px;margin:0 auto;text-align:center}
+.stat h3{font-size:2rem;font-weight:700;color:var(--blue);letter-spacing:-1px}
+.stat p{color:var(--muted);font-size:.88rem;margin-top:.2rem;line-height:1.4}
+
+/* ── SINGLE-SECTION TABS (Problem, Customers, Sustainability) ── */
+.full-sec{flex:1;padding:2.5rem 6%;overflow:auto}
+.full-sec.dark-bg{background:var(--dark)}
+.full-sec.dark-bg .sec-label{color:#60cad4}
+.full-sec.dark-bg .sec-title{color:#fff}
+.full-sec.dark-bg .sec-sub{color:#94a3b8}
+.sec-inner{max-width:1100px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:center}
+.sec-label{display:inline-block;color:var(--teal);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem}
+.sec-title{font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:700;color:var(--dark);letter-spacing:-.4px;max-width:620px;line-height:1.2}
+.sec-sub{color:var(--muted);font-size:1rem;max-width:580px;margin-top:.65rem;line-height:1.65}
+
+/* PROBLEM */
+.split-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:3.5rem;align-items:center}
+.problem-cards{display:flex;flex-direction:column;gap:.85rem}
+.pc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1.1rem 1.3rem;display:flex;gap:1rem;align-items:flex-start}
+.pc-icon{font-size:1.6rem;flex-shrink:0}
+.pc h4{color:#fff;font-weight:600;margin-bottom:.2rem;font-size:1rem}
+.pc p{color:#94a3b8;font-size:.9rem;line-height:1.55}
+
+/* CUSTOMERS */
+.customers-wrap{width:100%}
+table{width:100%;border-collapse:collapse;font-size:.93rem;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+th{background:var(--blue);color:#fff;padding:.85rem 1.2rem;text-align:left;font-weight:600;font-size:.83rem;text-transform:uppercase;letter-spacing:.6px}
+td{padding:.8rem 1.2rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:last-child td{border-bottom:none}
 tr:nth-child(even) td{background:#f8fafc}
 tr:hover td{background:#eef4ff;transition:background .15s}
-.customer-desc{margin-top:1.5rem;color:var(--muted);font-size:.93rem;line-height:1.75;max-width:800px}
-.cust-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.5rem;max-width:900px}
-.cust-card{background:var(--white);border-radius:14px;padding:1.75rem 1.5rem;border:1px solid var(--border);border-left:4px solid var(--teal);transition:transform .2s,box-shadow .2s}
-.cust-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
-.cust-card:nth-child(1){border-left-color:#0ea5b5}.cust-card:nth-child(2){border-left-color:#1a3a6b}.cust-card:nth-child(3){border-left-color:#7c3aed}
-.cust-card-icon{font-size:2rem;margin-bottom:.75rem}
-.cust-card h3{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:.9rem}
-.cust-detail{margin-bottom:.5rem;font-size:.87rem;color:var(--muted);line-height:1.6}
-.cust-detail strong{color:var(--text);font-weight:600}
-.sustain-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto}
-.sc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.75rem 1.5rem}
-.sc-icon{font-size:2rem;margin-bottom:.9rem}.sc h3{color:#fff;font-weight:600;margin-bottom:.5rem}.sc p{color:#94a3b8;font-size:.88rem;line-height:1.65}
-.sc ul{color:#94a3b8;font-size:.88rem;line-height:1.65;padding-left:1.2rem;margin:0;display:flex;flex-direction:column;gap:.35rem}
-.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem;max-width:1100px;margin-left:auto;margin-right:auto}
-.adv{padding:1.75rem 1.5rem;border-radius:14px;border:1px solid var(--border)}
-.adv:nth-child(1){border-top:4px solid var(--blue)}.adv:nth-child(2){border-top:4px solid var(--teal)}.adv:nth-child(3){border-top:4px solid #10b981}
-.adv-icon{font-size:2rem;margin-bottom:.9rem}.adv h3{font-size:1.05rem;font-weight:600;color:var(--dark);margin-bottom:.5rem}.adv p{color:var(--muted);font-size:.88rem;line-height:1.65}
-.cta-sec{background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);padding:5rem 5%;text-align:center}
-.cta-sec h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;color:#fff;max-width:600px;margin:0 auto 1rem;letter-spacing:-.4px}
-.cta-sec p{color:rgba(255,255,255,.8);font-size:1rem;max-width:500px;margin:0 auto 2.2rem}
-.btn-w{display:inline-block;background:#fff;color:var(--blue);text-decoration:none;padding:.85rem 2.1rem;border-radius:7px;font-weight:700;font-size:.93rem;transition:transform .2s,box-shadow .2s}.btn-w:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
-footer{background:var(--dark);color:#94a3b8;padding:2.5rem 5%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.8rem}
-footer .logo{color:#fff;font-size:1.2rem}footer p{font-size:.84rem}
-@media(max-width:900px){.hero-inner{flex-direction:column;text-align:center}.patch-anim{width:180px;height:180px}.patch-inner{width:125px;height:125px}.tech-grid{grid-template-columns:1fr}}
-.split-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start}
-.split-left{position:static}
-.split-layout .problem-cards,.split-layout .novelty-list,.split-layout .customers-wrap{margin-top:0;max-width:none}
-@media(max-width:900px){.split-layout{grid-template-columns:1fr}.split-left{position:static}}
-@media(max-width:600px){.nav-links{display:none}section{padding:3.5rem 4%}}
+
+/* SUSTAINABILITY */
+.sustain-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.5rem}
+.sc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.4rem 1.5rem}
+.sc-icon{font-size:2rem;margin-bottom:.7rem}
+.sc h3{color:#fff;font-weight:600;margin-bottom:.4rem;font-size:1.05rem}
+.sc ul{color:#94a3b8;font-size:.9rem;line-height:1.6;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
+
+/* ── TECHNOLOGY TAB ── */
+.subtab-bar{display:flex;gap:.3rem;padding:.5rem 6%;background:var(--white);border-bottom:1px solid var(--border);height:var(--subtab-h);align-items:center;flex-shrink:0}
+.subtab-bar button{background:none;border:none;cursor:pointer;font-family:Inter,sans-serif;font-size:.9rem;font-weight:500;color:var(--muted);padding:.35rem .95rem;border-radius:6px;transition:all .2s;position:relative}
+.subtab-bar button::after{content:'';position:absolute;bottom:-5px;left:.95rem;right:.95rem;height:2px;background:var(--teal);border-radius:2px;opacity:0;transition:opacity .2s}
+.subtab-bar button:hover{color:var(--teal)}
+.subtab-bar button.active{color:var(--teal);font-weight:600}
+.subtab-bar button.active::after{opacity:1}
+.sub-panel{display:none;flex:1;overflow:auto}
+.sub-panel.active{display:flex;flex-direction:column}
+.sub-sec{padding:2rem 6%;max-width:1200px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* How It Works */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:1.5rem}
+.step{background:var(--white);border-radius:12px;padding:1.3rem 1.1rem;border:1px solid var(--border);border-top:4px solid var(--teal);transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.09)}
+.step:nth-child(1){border-top-color:#0ea5b5}.step:nth-child(2){border-top-color:#1a3a6b}.step:nth-child(3){border-top-color:#10b981}.step:nth-child(4){border-top-color:#7c3aed}.step:nth-child(5){border-top-color:#f59e0b}
+.step-num{font-weight:800;font-size:2rem;display:block;margin-bottom:.4rem;line-height:1}
+.step:nth-child(1) .step-num{color:#0ea5b5}.step:nth-child(2) .step-num{color:#1a3a6b}.step:nth-child(3) .step-num{color:#10b981}.step:nth-child(4) .step-num{color:#7c3aed}.step:nth-child(5) .step-num{color:#f59e0b}
+.step h3{font-size:.95rem;font-weight:600;color:var(--dark);margin-bottom:.35rem}
+.step p{color:var(--muted);font-size:.87rem;line-height:1.5}
+
+/* Layers */
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:1.5rem}
+.tech-features{display:flex;flex-direction:column;gap:1.1rem}
+.tf{display:flex;gap:.9rem;align-items:flex-start}
+.tf-icon{width:38px;height:38px;border-radius:9px;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.tf h4{font-weight:600;color:var(--dark);margin-bottom:.15rem;font-size:.97rem}
+.tf p{color:var(--muted);font-size:.88rem;line-height:1.5}
+.layers-box{background:linear-gradient(135deg,#f0f7ff,#e8f5f7);border-radius:16px;padding:1.5rem;border:1px solid var(--border)}
+.layers-box img{width:100%;border-radius:12px;display:block}
+
+/* Mechanism */
+.mech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:1.5rem}
+.mech-card{background:var(--white);border-radius:14px;padding:1.5rem 1.4rem;border:1px solid var(--border)}
+.mech-badge{display:inline-block;padding:.22rem .65rem;border-radius:6px;font-size:.78rem;font-weight:600;margin-bottom:.65rem}
+.mb-blue{background:#e8f0fb;color:var(--blue)}.mb-purple{background:#f3e8ff;color:#7c3aed}.mb-amber{background:#fef3c7;color:#d97706}
+.mech-card h3{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:.45rem}
+.mech-card p{color:var(--muted);font-size:.9rem;line-height:1.6}
+
+/* Novelty */
+.novelty-list{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
+.nl{display:flex;gap:.9rem;align-items:flex-start;padding:1.1rem 1.3rem;background:var(--bg);border-radius:11px;border-left:4px solid var(--teal)}
+.nl-num{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nl p{color:var(--text);font-size:.95rem;line-height:1.6}
+
+/* ── CONTACT TAB ── */
+.cta-sec{flex:1;background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 6%;text-align:center}
+.cta-sec h2{font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:#fff;max-width:650px;margin:0 auto .9rem;letter-spacing:-.4px}
+.cta-sec p{color:rgba(255,255,255,.85);font-size:1.1rem;max-width:520px;margin:0 auto 2rem}
+.btn-w{display:inline-block;background:#fff;color:var(--blue);text-decoration:none;padding:.85rem 2.2rem;border-radius:8px;font-weight:700;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{flex-direction:column;text-align:center}
+  .color-visual{width:100%;max-width:360px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .split-layout{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .mech-grid{grid-template-columns:1fr}
+  .sustain-cards{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .tab-bar{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style></head><body>
-<nav><a href="#" class="logo"><div class="logo-icon"><img src="logo.png" alt="NephroPatch logo"/></div><span class="logo-text">Nephro<span>Patch</span></span></a>
-<ul class="nav-links"><li><a href="#problem">Problem</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#technology">Technology</a></li><li><a href="#mechanism">Mechanism</a></li><li><a href="#novelty">Novelty</a></li><li><a href="#customers">Customers</a></li><li><a href="#contact" class="nav-cta">Learn More</a></li></ul></nav>
-<section class="hero"><div class="hero-inner"><div class="hero-content">
-<span class="badge">Biomedical Innovation</span>
-<h1>A Cell-Free Microneedle Patch for <em>Early Kidney Disease Screening</em></h1>
-<p>NephroPatch is a practical alternative for preliminary CKD risk screening through colorimetric detection of biomarkers in interstitial fluid (ISF) &mdash; designed for accessible use with no blood draw required.</p>
-<div class="btns"><a href="#how-it-works" class="btn-p">See How It Works</a><a href="#technology" class="btn-s">Our Technology</a></div>
-</div><div class="color-visual">
-<div class="color-visual-title">Colorimetric Readout</div>
-<div class="color-dots">
-<div class="color-dot-row"><div class="color-dot-circle cd-purple"></div><div class="color-dot-info"><strong>Creatinine</strong><span>Purple signal detected</span></div></div>
-<div class="color-dot-row"><div class="color-dot-circle cd-blue"></div><div class="color-dot-info"><strong>Cystatin C</strong><span>Blue signal detected</span></div></div>
-<div class="color-dot-row"><div class="color-dot-circle cd-yellow"></div><div class="color-dot-info"><strong>Urea</strong><span>Yellow signal detected</span></div></div>
-<div class="color-dot-control"><div class="cd-white"></div><span>Control chamber &mdash; no color change</span></div>
+
+<nav>
+  <a href="#" class="logo" onclick="showTab('home');return false;">
+    <div class="logo-icon"><img src="images/logo.png" alt="NephroPatch logo"/></div>
+    <span class="logo-text">Nephro<span>Patch</span></span>
+  </a>
+  <ul class="tab-bar">
+    <li><button onclick="showTab('home')" class="active" data-tab="home">Home</button></li>
+    <li><button onclick="showTab('problem')" data-tab="problem">Problem</button></li>
+    <li><button onclick="showTab('technology')" data-tab="technology">Technology</button></li>
+    <li><button onclick="showTab('customers')" data-tab="customers">Customers</button></li>
+    <li><button onclick="showTab('sustainability')" data-tab="sustainability">Sustainability</button></li>
+    <li><button onclick="showTab('contact')" data-tab="contact" class="tab-cta">Contact</button></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showTab('home');toggleMenu()" data-mob="home" class="active">Home</button>
+  <button onclick="showTab('problem');toggleMenu()" data-mob="problem">Problem</button>
+  <button onclick="showTab('technology');toggleMenu()" data-mob="technology">Technology</button>
+  <button onclick="showTab('customers');toggleMenu()" data-mob="customers">Customers</button>
+  <button onclick="showTab('sustainability');toggleMenu()" data-mob="sustainability">Sustainability</button>
+  <button onclick="showTab('contact');toggleMenu()" data-mob="contact" class="mob-cta">Contact</button>
 </div>
-</div></div></section>
-<div class="stats"><div class="stats-grid">
-<div class="stat"><h3>638K+</h3><p>Indonesians diagnosed with CKD in 2023 (Indonesia SKI)</p></div>
-<div class="stat"><h3>3</h3><p>Biomarkers detected: Creatinine, Cystatin C, and Urea</p></div>
-<div class="stat"><h3>5</h3><p>Functional layers in the NephroPatch system</p></div>
-<div class="stat"><h3>0</h3><p>Blood draws or laboratory equipment required</p></div>
-</div></div>
-<section class="dark-sec" id="problem"><div class="sec-inner"><div class="split-layout">
-<div class="split-left"><span class="sec-label">Problem Identification</span>
-<h2 class="sec-title">CKD: A Silent, Underdiagnosed Disease</h2>
-<p class="sec-sub">CKD early stages are commonly asymptomatic, causing underdiagnosis. Delayed detection increases the risk of progression to End Stage Kidney Disease (ESKD), where dialysis or transplantation becomes necessary.</p></div>
-<div class="problem-cards">
-<div class="pc"><div class="pc-icon">&#128276;</div><div><h4>Asymptomatic Disease</h4><p>Patients experience no noticeable symptoms in early CKD stages 1&ndash;2. Symptoms like fatigue, edema, and foamy urine only appear once moderate damage has occurred.</p></div></div>
-<div class="pc"><div class="pc-icon">&#128197;</div><div><h4>Late Diagnosis</h4><p>Diagnosis is frequently delayed until kidney function is significantly compromised, reducing treatment options and increasing risk of costly ESKD requiring renal therapy.</p></div></div>
-<div class="pc"><div class="pc-icon">&#127973;</div><div><h4>Unequal Laboratory Facilitation</h4><p>Indonesia faces unequal access to blood tests and urinalysis, poor ability to detect CKD early, and limited stage-specific treatment options.</p></div></div>
-</div></div></div></section>
-<section class="gray-sec" id="how-it-works"><div class="sec-inner"><span class="sec-label">How It Works</span>
-<h2 class="sec-title">How NephroPatch Screens for CKD</h2>
-<p class="sec-sub">NephroPatch applies to skin, collects interstitial fluid, and delivers independent colorimetric signals for three kidney biomarkers &mdash; all without any laboratory equipment.</p>
-<div class="steps">
-<div class="step"><div class="step-num">1</div><h3>Apply the Patch</h3><p>The adhesive layer secures the 3cm patch firmly to the skin surface, ensuring proper contact for microneedle penetration.</p></div>
-<div class="step"><div class="step-num">2</div><h3>Microneedle Sampling</h3><p>Microscopic needles painlessly penetrate the epidermis layer to access interstitial fluid (ISF), mirroring blood biomarker composition.</p></div>
-<div class="step"><div class="step-num">3</div><h3>Capillary Transport</h3><p>The porous absorption layer collects ISF through capillary action and transfers it to each biomarker designated reaction chamber.</p></div>
-<div class="step"><div class="step-num">4</div><h3>TX-TL Biosensing</h3><p>Four chambers contain cell-free transcription-translation (TX-TL) systems for three biomarkers (Creatinine, Cystatin C, Urea) plus one control.</p></div>
-<div class="step"><div class="step-num">5</div><h3>Colorimetric Readout</h3><p>Reporter genes produce visible color changes (blue, purple, yellow) on the patch that can be interpreted directly without instruments.</p></div>
-</div></div></section>
-<section id="technology"><div class="sec-inner"><span class="sec-label">NephroPatch Layers</span>
-<h2 class="sec-title">Five-Layer Architecture</h2>
-<p class="sec-sub">The patch is built up of five main layers, starting from the outermost colorimetric readout layer down to the adhesive that attaches to skin.</p>
-<div class="tech-grid"><div class="tech-features">
-<div class="tf"><div class="tf-icon">&#127752;</div><div><h4>Colorimetric Readout Layer</h4><p>The outermost layer. Provides visible color change as a result of the biosensing reaction, allowing naked-eye interpretation.</p></div></div>
-<div class="tf"><div class="tf-icon">&#9881;&#65039;</div><div><h4>Reaction Chamber Layer</h4><p>Four separate chambers for three kidney dysregulation biomarkers and one control, each equipped with cell-free TX-TL systems and biosensing components.</p></div></div>
-<div class="tf"><div class="tf-icon">&#128167;</div><div><h4>Porous Absorption Layer</h4><p>Collects ISF from microneedles through capillary action, then transfers it toward each biomarker designated chamber independently.</p></div></div>
-<div class="tf"><div class="tf-icon">&#128392;</div><div><h4>Microneedle Layer</h4><p>Microscopic needles penetrate the epidermis layer painlessly to access the biomarker-rich interstitial fluid beneath the skin.</p></div></div>
-<div class="tf"><div class="tf-icon">&#129507;</div><div><h4>Adhesive Layer</h4><p>The innermost layer. Attaches the patch securely to the skin surface to maintain proper positioning during the test.</p></div></div>
+
+<!-- HOME TAB -->
+<div class="tab-panel active" id="tab-home">
+  <div class="home-wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="badge">Biomedical Innovation</span>
+          <h1>A Cell-Free Microneedle Patch for <em>Early Kidney Disease Screening</em></h1>
+          <p>NephroPatch is a practical alternative for preliminary CKD risk screening through colorimetric detection of biomarkers in interstitial fluid (ISF) &mdash; designed for accessible use with no blood draw required.</p>
+          <div class="btns">
+            <button class="btn-p" onclick="showTab('technology')">See How It Works</button>
+            <button class="btn-s" onclick="showTab('technology')">Our Technology</button>
+          </div>
+        </div>
+        <div class="color-visual">
+          <div class="color-visual-title">Colorimetric Readout</div>
+          <div class="color-dots">
+            <div class="color-dot-row"><div class="color-dot-circle cd-purple"></div><div class="color-dot-info"><strong>Creatinine</strong><span>Purple signal detected</span></div></div>
+            <div class="color-dot-row"><div class="color-dot-circle cd-blue"></div><div class="color-dot-info"><strong>Cystatin C</strong><span>Blue signal detected</span></div></div>
+            <div class="color-dot-row"><div class="color-dot-circle cd-yellow"></div><div class="color-dot-info"><strong>Urea</strong><span>Yellow signal detected</span></div></div>
+            <div class="color-dot-control"><div class="cd-white"></div><span>Control chamber &mdash; no color change</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stats-grid">
+        <div class="stat"><h3>638K+</h3><p>Indonesians diagnosed with CKD in 2023</p></div>
+        <div class="stat"><h3>3</h3><p>Biomarkers detected: Creatinine, Cystatin C, Urea</p></div>
+        <div class="stat"><h3>5</h3><p>Functional layers in the NephroPatch system</p></div>
+        <div class="stat"><h3>0</h3><p>Blood draws or lab equipment required</p></div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="layers-box"><img src="layers-diagram.png" alt="NephroPatch layer diagram" style="width:100%;border-radius:12px;display:block;"/></div></div></div></section>
-<section class="gray-sec" id="mechanism"><div class="sec-inner"><span class="sec-label">Detection Mechanism</span>
-<h2 class="sec-title">Three Independent Colorimetric Pathways</h2>
-<p class="sec-sub">Each biomarker is detected through a separate pathway with its own recognition process, genetic promoter, and reporter gene. All three work simultaneously from ISF entry to signal production.</p>
-<div class="mech-grid">
-<div class="mech-card"><span class="mech-badge mb-blue">Cystatin C &rarr; Blue</span><h3>&#128309; Cystatin C Detection</h3><p>An antibody sandwich immunoassay binds Cystatin C between two antibodies. The detection antibody carries a DNA barcode that is transcribed into trigger RNA, activating translation of the amilCP reporter &mdash; producing <strong>blue color</strong> on the patch.</p></div>
-<div class="mech-card"><span class="mech-badge mb-purple">Creatinine &rarr; Purple</span><h3>&#128995; Creatinine Detection</h3><p>An enzymatic cascade (creatinase, creatininase, sarcosine oxidase) converts creatinine into H&#8322;O&#8322;. This activates the OxyR transcription factor, triggering expression of the tsPurple reporter gene &mdash; producing <strong>purple color</strong> on the patch.</p></div>
-<div class="mech-card"><span class="mech-badge mb-amber">Urea &rarr; Yellow</span><h3>&#129000; Urea Detection</h3><p>The UreR regulator from <em>Proteus mirabilis</em> directly senses urea in the ISF and activates its promoter, driving expression of the fwYellow reporter gene &mdash; producing <strong>yellow color</strong> on the patch.</p></div>
+
+<!-- PROBLEM TAB -->
+<div class="tab-panel" id="tab-problem">
+  <div class="full-sec dark-bg">
+    <div class="sec-inner">
+      <span class="sec-label">Problem Identification</span>
+      <h2 class="sec-title">CKD: A Silent, Underdiagnosed Disease</h2>
+      <p class="sec-sub">CKD early stages are commonly asymptomatic, causing underdiagnosis. Delayed detection increases the risk of progression to End Stage Kidney Disease (ESKD), where dialysis or transplantation becomes necessary.</p>
+      <div class="problem-cards" style="margin-top:1.5rem;max-width:none">
+        <div class="pc"><div class="pc-icon">&#128276;</div><div><h4>Asymptomatic Disease</h4><p>Patients experience no noticeable symptoms in early CKD stages 1&ndash;2. Symptoms like fatigue, edema, and foamy urine only appear once moderate damage has occurred.</p></div></div>
+        <div class="pc"><div class="pc-icon">&#128197;</div><div><h4>Late Diagnosis</h4><p>Diagnosis is frequently delayed until kidney function is significantly compromised, reducing treatment options and increasing risk of costly ESKD requiring renal therapy.</p></div></div>
+        <div class="pc"><div class="pc-icon">&#127973;</div><div><h4>Unequal Laboratory Facilitation</h4><p>Indonesia faces unequal access to blood tests and urinalysis, poor ability to detect CKD early, and limited stage-specific treatment options.</p></div></div>
+      </div>
+    </div>
+  </div>
 </div>
-</div></section>
-<section id="novelty"><div class="sec-inner"><div class="split-layout">
-<div class="split-left"><span class="sec-label">Product Novelty</span>
-<h2 class="sec-title">What Makes NephroPatch Different</h2>
-<p class="sec-sub">NephroPatch combines multiple innovations in a single platform, offering advantages over both conventional laboratory tests and existing biosensor approaches.</p></div>
-<div class="novelty-list">
-<div class="nl"><div class="nl-num">1</div><p><strong>Cystatin C inclusion:</strong> Adds Cystatin C alongside creatinine for more accurate eGFR estimation. Cystatin C is less influenced by muscle mass, making it a useful complementary marker.</p></div>
-<div class="nl"><div class="nl-num">2</div><p><strong>Cell-free synthetic biology:</strong> Uses engineered genetic circuits outside living cells to detect biomarker signals and produce reporter outputs. Cell-free reactions can be freeze-dried for improved storage stability and portability.</p></div>
-<div class="nl"><div class="nl-num">3</div><p><strong>Multiple independent colorimetric pathways:</strong> Each biomarker produces a distinct visible color on the patch, allowing naked-eye interpretation without any analytical instruments.</p></div>
-<div class="nl"><div class="nl-num">4</div><p><strong>Integrated ISF collection + biosensing:</strong> Combines microneedle-assisted ISF sampling with cell-free biosensing in a single platform, removing the need for separate collection and analysis devices.</p></div>
-</div></div></div></section>
-<section class="gray-sec" id="customers"><div class="sec-inner"><div class="split-layout">
-<div class="split-left"><span class="sec-label">Target Customers</span>
-<h2 class="sec-title">Who NephroPatch Serves</h2>
-<p class="sec-sub">NephroPatch is built for two audiences &mdash; individuals who want to screen at home, and institutions that need fast, affordable preliminary results.</p></div>
-<div class="customers-wrap">
-<table><thead><tr><th>Segment</th><th>Customers</th><th>Core Need</th><th>Purchasing Driver</th></tr></thead><tbody>
-<tr><td><strong>Pre-CKD &amp; Early Patients</strong></td><td>High-risk adults with diabetes, hypertension, or family history of CKD; undiagnosed stage 1&ndash;2 patients</td><td>Painless, convenient self-testing with no lab visits</td><td>Routine self-monitoring at home</td></tr>
-<tr><td><strong>Local Clinics &amp; Pharmacies</strong></td><td>Family doctors and community health clinics</td><td>Fast on-site preliminary results</td><td>Quicker patient screening workflow</td></tr>
-<tr><td><strong>Hospitals &amp; Insurers</strong></td><td>Major hospitals and health insurers</td><td>Accurate early-stage CKD detection</td><td>Reducing late-stage dialysis costs</td></tr>
-</tbody></table>
-</div></div></div></section>
-<section class="dark-sec" id="sustainability"><div class="sec-inner"><span class="sec-label">Sustainability Plan</span>
-<h2 class="sec-title">Built for People and Planet</h2>
-<p class="sec-sub">NephroPatch is designed with environmental responsibility and healthcare equity in mind &mdash; from manufacturing to disposal to community impact.</p>
-<div class="sustain-cards">
-<div class="sc"><div class="sc-icon">&#127807;</div><h3>Environmental Design</h3><ul><li>No living GMOs required, reducing environmental risk</li><li>Efficient raw material use limits chemical waste in manufacturing</li><li>Biodegradable or recyclable materials considered for patch and packaging</li></ul></div>
-<div class="sc"><div class="sc-icon">&#9851;&#65039;</div><h3>Safe Disposal</h3><ul><li>Clear disposal guidelines provided with each patch</li><li>Single-use, self-contained design prevents cross-contamination</li><li>Used patches handled to avoid environmental contamination</li></ul></div>
-<div class="sc"><div class="sc-icon">&#127968;</div><h3>Healthcare Equity</h3><ul><li>Designed for accessibility in communities with limited healthcare access</li><li>Supported by public health education and community outreach</li><li>Partnerships with healthcare institutions to broaden reach</li></ul></div>
-</div></div></section>
-<section class="cta-sec" id="contact"><h2>No Blood Draw. No Lab. Just Answers.</h2>
-<p>NephroPatch makes preliminary CKD screening accessible to everyone &mdash; from home users to community clinics to major hospitals.</p>
-<a href="mailto:nephropatch@example.com" class="btn-w">Contact Our Team</a>
-</section>
+
+<!-- TECHNOLOGY TAB -->
+<div class="tab-panel" id="tab-technology">
+  <div class="subtab-bar">
+    <button onclick="showSubTab('howitworks')" class="active" data-sub="howitworks">How It Works</button>
+    <button onclick="showSubTab('layers')" data-sub="layers">Layers</button>
+    <button onclick="showSubTab('mechanism')" data-sub="mechanism">Mechanism</button>
+    <button onclick="showSubTab('novelty')" data-sub="novelty">Novelty</button>
+  </div>
+
+  <!-- Sub: How It Works -->
+  <div class="sub-panel active" id="sub-howitworks">
+    <div class="sub-sec">
+      <span class="sec-label">How It Works</span>
+      <h2 class="sec-title">How NephroPatch Screens for CKD</h2>
+      <p class="sec-sub">NephroPatch applies to skin, collects interstitial fluid, and delivers independent colorimetric signals for three kidney biomarkers &mdash; all without any laboratory equipment.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Apply the Patch</h3><p>The adhesive layer secures the 3cm patch firmly to the skin surface, ensuring proper contact for microneedle penetration.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Microneedle Sampling</h3><p>Microscopic needles painlessly penetrate the epidermis layer to access interstitial fluid (ISF), mirroring blood biomarker composition.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Capillary Transport</h3><p>The porous absorption layer collects ISF through capillary action and transfers it to each biomarker designated reaction chamber.</p></div>
+        <div class="step"><div class="step-num">4</div><h3>TX-TL Biosensing</h3><p>Four chambers contain cell-free TX-TL systems for three biomarkers (Creatinine, Cystatin C, Urea) plus one control.</p></div>
+        <div class="step"><div class="step-num">5</div><h3>Colorimetric Readout</h3><p>Reporter genes produce visible color changes (blue, purple, yellow) on the patch that can be interpreted directly without instruments.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub: Layers -->
+  <div class="sub-panel" id="sub-layers">
+    <div class="sub-sec">
+      <span class="sec-label">NephroPatch Layers</span>
+      <h2 class="sec-title">Five-Layer Architecture</h2>
+      <p class="sec-sub">The patch is built up of five main layers, starting from the outermost colorimetric readout layer down to the adhesive that attaches to skin.</p>
+      <div class="tech-grid">
+        <div class="tech-features">
+          <div class="tf"><div class="tf-icon">&#127752;</div><div><h4>Colorimetric Readout Layer</h4><p>The outermost layer. Provides visible color change as a result of the biosensing reaction, allowing naked-eye interpretation.</p></div></div>
+          <div class="tf"><div class="tf-icon">&#9881;&#65039;</div><div><h4>Reaction Chamber Layer</h4><p>Four separate chambers for three biomarkers and one control, each equipped with cell-free TX-TL systems.</p></div></div>
+          <div class="tf"><div class="tf-icon">&#128167;</div><div><h4>Porous Absorption Layer</h4><p>Collects ISF from microneedles through capillary action and transfers it toward each designated chamber independently.</p></div></div>
+          <div class="tf"><div class="tf-icon">&#128392;</div><div><h4>Microneedle Layer</h4><p>Microscopic needles penetrate the epidermis painlessly to access the biomarker-rich interstitial fluid beneath.</p></div></div>
+          <div class="tf"><div class="tf-icon">&#129507;</div><div><h4>Adhesive Layer</h4><p>The innermost layer. Attaches the patch securely to the skin to maintain proper positioning during the test.</p></div></div>
+        </div>
+        <div class="layers-box"><img src="images/layers-diagram.png" alt="NephroPatch layer diagram"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub: Mechanism -->
+  <div class="sub-panel" id="sub-mechanism">
+    <div class="sub-sec">
+      <span class="sec-label">Detection Mechanism</span>
+      <h2 class="sec-title">Three Independent Colorimetric Pathways</h2>
+      <p class="sec-sub">Each biomarker is detected through a separate pathway with its own recognition process, genetic promoter, and reporter gene. All three work simultaneously from ISF entry to signal production.</p>
+      <div class="mech-grid">
+        <div class="mech-card"><span class="mech-badge mb-blue">Cystatin C &rarr; Blue</span><h3>&#128309; Cystatin C Detection</h3><p>An antibody sandwich immunoassay binds Cystatin C between two antibodies. The detection antibody carries a DNA barcode transcribed into trigger RNA, activating translation of the amilCP reporter &mdash; producing <strong>blue color</strong> on the patch.</p></div>
+        <div class="mech-card"><span class="mech-badge mb-purple">Creatinine &rarr; Purple</span><h3>&#128995; Creatinine Detection</h3><p>An enzymatic cascade (creatinase, creatininase, sarcosine oxidase) converts creatinine into H&#8322;O&#8322;. This activates OxyR, triggering expression of the tsPurple reporter gene &mdash; producing <strong>purple color</strong> on the patch.</p></div>
+        <div class="mech-card"><span class="mech-badge mb-amber">Urea &rarr; Yellow</span><h3>&#129000; Urea Detection</h3><p>The UreR regulator from <em>Proteus mirabilis</em> directly senses urea in the ISF and activates its promoter, driving expression of the fwYellow reporter gene &mdash; producing <strong>yellow color</strong> on the patch.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub: Novelty -->
+  <div class="sub-panel" id="sub-novelty">
+    <div class="sub-sec">
+      <span class="sec-label">Product Novelty</span>
+      <h2 class="sec-title">What Makes NephroPatch Different</h2>
+      <p class="sec-sub">NephroPatch combines multiple innovations in a single platform, offering advantages over both conventional laboratory tests and existing biosensor approaches.</p>
+      <div class="novelty-list">
+        <div class="nl"><div class="nl-num">1</div><p><strong>Cystatin C inclusion:</strong> Adds Cystatin C alongside creatinine for more accurate eGFR estimation. Cystatin C is less influenced by muscle mass, making it a useful complementary marker.</p></div>
+        <div class="nl"><div class="nl-num">2</div><p><strong>Cell-free synthetic biology:</strong> Uses engineered genetic circuits outside living cells to detect biomarker signals and produce reporter outputs. Cell-free reactions can be freeze-dried for improved storage stability and portability.</p></div>
+        <div class="nl"><div class="nl-num">3</div><p><strong>Multiple independent colorimetric pathways:</strong> Each biomarker produces a distinct visible color on the patch, allowing naked-eye interpretation without any analytical instruments.</p></div>
+        <div class="nl"><div class="nl-num">4</div><p><strong>Integrated ISF collection + biosensing:</strong> Combines microneedle-assisted ISF sampling with cell-free biosensing in a single platform, removing the need for separate collection and analysis devices.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMERS TAB -->
+<div class="tab-panel" id="tab-customers">
+  <div class="full-sec">
+    <div class="sec-inner">
+      <span class="sec-label">Target Customers</span>
+      <h2 class="sec-title">Who NephroPatch Serves</h2>
+      <p class="sec-sub">NephroPatch is built for two audiences &mdash; individuals who want to screen at home, and institutions that need fast, affordable preliminary results.</p>
+      <div class="customers-wrap" style="margin-top:1.5rem">
+        <table><thead><tr><th>Segment</th><th>Customers</th><th>Core Need</th><th>Purchasing Driver</th></tr></thead><tbody>
+          <tr><td><strong>Pre-CKD &amp; Early Patients</strong></td><td>High-risk adults with diabetes, hypertension, or family history of CKD; undiagnosed stage 1&ndash;2 patients</td><td>Painless, convenient self-testing with no lab visits</td><td>Routine self-monitoring at home</td></tr>
+          <tr><td><strong>Local Clinics &amp; Pharmacies</strong></td><td>Family doctors and community health clinics</td><td>Fast on-site preliminary results</td><td>Quicker patient screening workflow</td></tr>
+          <tr><td><strong>Hospitals &amp; Insurers</strong></td><td>Major hospitals and health insurers</td><td>Accurate early-stage CKD detection</td><td>Reducing late-stage dialysis costs</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUSTAINABILITY TAB -->
+<div class="tab-panel" id="tab-sustainability">
+  <div class="full-sec dark-bg">
+    <div class="sec-inner">
+      <span class="sec-label">Sustainability Plan</span>
+      <h2 class="sec-title">Built for People and Planet</h2>
+      <p class="sec-sub">NephroPatch is designed with environmental responsibility and healthcare equity in mind &mdash; from manufacturing to disposal to community impact.</p>
+      <div class="sustain-cards">
+        <div class="sc"><div class="sc-icon">&#127807;</div><h3>Environmental Design</h3><ul><li>No living GMOs required, reducing environmental risk</li><li>Efficient raw material use limits chemical waste in manufacturing</li><li>Biodegradable or recyclable materials considered for patch and packaging</li></ul></div>
+        <div class="sc"><div class="sc-icon">&#9851;&#65039;</div><h3>Safe Disposal</h3><ul><li>Clear disposal guidelines provided with each patch</li><li>Single-use, self-contained design prevents cross-contamination</li><li>Used patches handled to avoid environmental contamination</li></ul></div>
+        <div class="sc"><div class="sc-icon">&#127968;</div><h3>Healthcare Equity</h3><ul><li>Designed for accessibility in communities with limited healthcare access</li><li>Supported by public health education and community outreach</li><li>Partnerships with healthcare institutions to broaden reach</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT TAB -->
+<div class="tab-panel" id="tab-contact">
+  <section class="cta-sec">
+    <h2>No Blood Draw. No Lab. Just Answers.</h2>
+    <p>NephroPatch makes preliminary CKD screening accessible to everyone &mdash; from home users to community clinics to major hospitals.</p>
+    <a href="mailto:nephropatch@example.com" class="btn-w">Contact Our Team</a>
+  </section>
+</div>
+
+<!-- SHARED FOOTER -->
 <footer>
-<a href="#" class="logo"><div class="logo-icon"><img src="logo.png" alt="NephroPatch logo"/></div><span class="logo-text">Nephro<span>Patch</span></span></a>
-<p>A Cell-Free Microneedle Patch for Colorimetric Screening of Early Chronic Kidney Disease Risk</p>
+  <a href="#" class="logo" onclick="showTab('home');return false;">
+    <div class="logo-icon"><img src="images/logo.png" alt="NephroPatch logo"/></div>
+    <span class="logo-text">Nephro<span>Patch</span></span>
+  </a>
+  <p>A Cell-Free Microneedle Patch for Colorimetric Screening of Early Chronic Kidney Disease Risk</p>
 </footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mobile-menu button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const btn = document.querySelector('.tab-bar button[data-tab="' + name + '"]');
+  if (btn) btn.classList.add('active');
+  const mob = document.querySelector('.mobile-menu button[data-mob="' + name + '"]');
+  if (mob) mob.classList.add('active');
+}
+
+function showSubTab(name) {
+  document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.subtab-bar button').forEach(b => b.classList.remove('active'));
+  document.getElementById('sub-' + name).classList.add('active');
+  const btn = document.querySelector('.subtab-bar button[data-sub="' + name + '"]');
+  if (btn) btn.classList.add('active');
+}
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+</script>
 </body></html>
